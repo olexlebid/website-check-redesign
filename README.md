@@ -4,16 +4,23 @@ Neugestaltung der Seite [Website-Check](https://olexlebid.github.io/olexlebid-st
 
 **Live:** https://olexlebid.github.io/website-check-redesign/
 
-Idee: Die Seite sieht aus wie eine korrigierte Arbeit. Inhalt links, Korrekturrand rechts, Anmerkungen in grüner Handschrift. Im ersten Bildschirm prüft sie sich selbst, live im Browser des Besuchers.
+Idee: eine Wärmebildkamera für Websites. Hausbesitzer kennen das Bild: Wo es glüht, geht Wärme verloren. Hier glühen die Stellen, an denen eine Website Kunden verliert. Als Beispiel dient die eigene Startseite von olexlebid.de mit den Befunden aus dem echten Bericht.
 
 ## Aufbau
 
 - `index.html`: Inhalt, Meta-Daten, strukturierte Daten
 - `assets/style.css`: Farben, Schrift und Abstände als Variablen am Anfang der Datei
-- `assets/main.js`: Stiftstriche, Selbsttest, Zielauswahl, Formular
-- `assets/fonts/`: Rethink Sans und Playwrite DE VA, beide unter SIL Open Font License
+- `assets/main.js`: Wärmebild (WebGL), Vorher/Repariert, Balken, Formular
+- `assets/img/website-*.webp`: Aufnahmen der Startseite, ohne Cookie-Banner
+- `assets/img/befund-*.webp`: erster Bildschirm am Handy. `befund-nachher` ist eine Montage nach der Empfehlung im Bericht, nicht der heutige Stand der Website
+- `assets/fonts/`: Rethink Sans unter SIL Open Font License
 
 Kein Build, keine Abhängigkeiten, keine fremden Server, keine Cookies.
+Ohne WebGL oder JavaScript bleiben die normalen Aufnahmen stehen. Bei `prefers-reduced-motion` erscheint das Wärmebild ohne Bewegung.
+
+## Heiße Stellen ändern
+
+Die Koordinaten stehen in `assets/main.js` je Bild als `[x, y, Breite, Höhe, Stärke]`, gemessen in Pixeln der Aufnahme. Ein neues Bild braucht nur eine neue Aufnahme und neue Koordinaten.
 
 ## Lokal ansehen
 
