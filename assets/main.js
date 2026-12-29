@@ -274,6 +274,8 @@
           body: JSON.stringify({ url: parseUrl(url.value), email: to, lang: 'de' }),
         });
         if (!res.ok) throw new Error(res.status);
+        // Gleiches Signal wie auf der bisherigen Seite, für die Messung nach Einwilligung
+        document.dispatchEvent(new CustomEvent('olex:goal', { detail: { g: 'check_submit' } }));
         done(to);
       } catch {
         say('Das hat leider nicht geklappt.', `Bitte versuchen Sie es noch einmal oder schreiben Sie an ${MAIL}.`);
@@ -319,7 +321,6 @@
     });
   });
 
-  $('[data-self]').hidden = false;
   selfTest();
   // Schrift muss stehen, bevor der Stift Maß nimmt
   (document.fonts?.ready ?? Promise.resolve()).then(() => { markGoal(); start(); });

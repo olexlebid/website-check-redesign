@@ -320,7 +320,7 @@ h2 + .lead { margin-top: 1.25rem; }
   .top nav.is-open { display: flex; }
   .top nav ul:first-child { flex-direction: column; align-items: stretch; }
   .top nav li a { padding-inline: 0; font-size: 1.125rem; min-height: 48px; }
-  .lang { border: 0; padding: 0; gap: .5rem; }
+  .lang { border: 0; padding: 0; gap: .5rem; margin-left: -.6rem; }
   .menu { display: block; }
   .hero .row { padding-block: .5rem 2.5rem; row-gap: 1.75rem; }
   .form--bar { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
