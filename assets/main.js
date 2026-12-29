@@ -134,8 +134,8 @@
     draw(label, animate);
   }
 
-  goals.addEventListener('change', ({ target }) => {
-    const [why, checks] = GOALS[target.value];
+  const showGoal = (animate) => {
+    const [why, checks] = GOALS[$('input:checked', goals).value];
     $('.weigh__why').textContent = why;
     const tick = $('.weigh li svg').cloneNode(true);
     $('.weigh ul').replaceChildren(...checks.map((text) => {
@@ -145,8 +145,12 @@
       li.append(tick.cloneNode(true), span);
       return li;
     }));
-    markGoal(true);
-  });
+    markGoal(animate);
+  };
+
+  goals.addEventListener('change', () => showGoal(true));
+  // Zurück und Neuladen: Browser stellen die letzte Auswahl wieder her
+  addEventListener('pageshow', () => showGoal(false));
 
   /* ---------- Selbsttest ---------- */
 
@@ -182,10 +186,10 @@
     set('speed', `${de(Math.max(seconds, 0.1))}\u00a0s`, seconds <= 2.5);
 
     const foreign = new Set(performance.getEntriesByType('resource').map((r) => new URL(r.name).origin).filter((o) => o.startsWith('http') && o !== location.origin)).size;
-    set('third', foreign ? `${foreign} fremde Server` : 'Keine fremden Server', !foreign);
+    set('third', foreign ? `${foreign} ${foreign === 1 ? 'fremder' : 'fremde'} Server` : 'Keine fremden Server', !foreign);
 
     const fields = $$('.form--bar .field input').length;
-    set('fields', `Nur ${fields} Felder im Formular`, fields <= 3);
+    set('fields', `${fields <= 3 ? 'Nur ' : ''}${fields} Felder im Formular`, fields <= 3);
 
     const seen = $('.form--bar .btn').getBoundingClientRect().bottom + scrollY <= innerHeight;
     set('button', seen ? 'Button im ersten Bildschirm' : 'Button erst nach dem Scrollen', seen);
@@ -224,18 +228,18 @@
     const checkUrl = () => error(url, parseUrl(url.value) ? '' : url.value.includes('@')
       ? 'Das ist eine E-Mail-Adresse. Hier gehört die Website hin, zum Beispiel www.ihr-betrieb.de.'
       : 'Bitte geben Sie eine Adresse wie www.ihr-betrieb.de ein.');
-    const checkEmail = () => error(email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())
+    const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    const checkEmail = () => error(email, emailOk()
       ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse ein.');
 
     // Ein gemeldeter Fehler verschwindet, sobald er behoben ist
     url.addEventListener('input', () => url.hasAttribute('aria-invalid') && parseUrl(url.value) && checkUrl());
-    email.addEventListener('input', () => email.hasAttribute('aria-invalid') && email.validity.valid && email.value && checkEmail());
+    email.addEventListener('input', () => email.hasAttribute('aria-invalid') && emailOk() && checkEmail());
 
     const say = (title, text) => {
       const b = document.createElement('b');
       b.textContent = title;
       status.replaceChildren(b, text);
-      status.hidden = false;
     };
 
     const done = (to) => {
@@ -247,14 +251,14 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (busy) return;
-      status.hidden = true;
+      status.replaceChildren();
       const okUrl = checkUrl();
       const okEmail = checkEmail();
       if (!okUrl) return url.focus();
       if (!okEmail) return email.focus();
 
       const to = email.value.trim();
-      if (form.elements.namedItem('company').value) return done(to);
+      if (form.elements.namedItem('nicht_ausfuellen').value) return done(to);
 
       // Ohne Server (GitHub Pages) geht die Anfrage als fertige E-Mail raus
       if (!form.dataset.endpoint) {

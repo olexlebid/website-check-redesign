@@ -78,10 +78,10 @@
             <input id="email-1" name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="send" placeholder="name@ihr-betrieb.de" required aria-describedby="email-1-err">
             <p class="err" id="email-1-err" role="alert"></p>
           </div>
-          <div class="hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off" aria-label="Bitte leer lassen"></div>
+          <div class="hp" aria-hidden="true"><input name="nicht_ausfuellen" type="text" tabindex="-1" autocomplete="off" aria-label="Bitte leer lassen"></div>
           <div class="go" data-mark="circle"><button class="btn" type="submit">Kostenlosen Check anfordern</button></div>
           <p class="fine">Ohne Zugangsdaten. Ohne Verpflichtung. Ihre Angaben werden nur für den Bericht verwendet. Mehr in der <a href="https://olexlebid.de/datenschutz/">Datenschutzerklärung</a>.</p>
-          <div class="status" role="status" tabindex="-1" hidden></div>
+          <div class="status" role="status" tabindex="-1"></div>
         </form>
       </div>
 
@@ -114,7 +114,7 @@
       </div>
       <div class="sample__text">
         <h2 id="h-sample">Fünf Auffälligkeiten auf einer Startseite</h2>
-        <p>So geht der Check durch Ihre Website: Abschnitt für Abschnitt, am Handy und am Bildschirm. Jede Auffälligkeit bekommt eine Nummer und eine Erklärung.</p>
+        <p>So geht der Check durch Ihre Website: Abschnitt für Abschnitt, am Handy und am Computer. Jede Auffälligkeit bekommt eine Nummer und eine Erklärung.</p>
         <ol class="finds">
           <li><b>Sagt nicht, was Sie anbieten</b><span>„Herzlich willkommen“ passt auf jede Website.</span></li>
           <li><b>Schwer lesbar</b><span>Kontrast 2,9 : 1. Gut lesbar ist Text ab 4,5 : 1.</span></li>
@@ -136,7 +136,7 @@
       </div>
       <ul class="lines">
         <li class="row"><p>„Die Website hat mal viel Geld gekostet. <span data-mark="line">Bringt sie eigentlich etwas?</span>“</p><p class="hand">Das zeigt der Wert, im Vergleich mit drei Mitbewerbern.</p></li>
-        <li class="row"><p>„Bei Google stehen <span data-mark="line">immer die anderen oben</span>.“</p><p class="hand">Ich sehe nach, wo Sie stehen und wer davor.</p></li>
+        <li class="row"><p>„Bei Google stehen <span data-mark="line">immer die anderen oben</span>.“</p><p class="hand">Ich sehe nach, wo Sie stehen und wer vor Ihnen steht.</p></li>
         <li class="row"><p>„Besucher kommen, aber <span data-mark="line">kaum jemand fragt an</span>.“</p><p class="hand">Ich zähle die Klicks bis zur Anfrage.</p></li>
         <li class="row"><p>„Jeder sagt mir etwas anderes. <span data-mark="line">Was stimmt denn nun?</span>“</p><p class="hand">Jede Aussage im Bericht hat einen Beleg.</p></li>
       </ul>
@@ -159,7 +159,7 @@
       </fieldset>
       <div class="weigh" aria-live="polite">
         <p class="weigh__why">Wer anrufen soll, muss die Nummer mit einem Fingertipp wählen können.</p>
-        <p class="weigh__label">Das zählt dann eine Stufe schwerer:</p>
+        <p class="weigh__label">Das wiegt dann schwerer:</p>
         <ul class="hand">
           <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Telefonnummer am Handy antippbar</span></li>
           <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Haupt-Button im ersten Bildschirm am Handy</span></li>
@@ -176,7 +176,7 @@
         <div class="strip" aria-hidden="true"><i style="--w:20"></i><i style="--w:15"></i><i style="--w:15"></i><i style="--w:10"></i><i style="--w:10"></i><i style="--w:10"></i><i style="--w:10"></i><i style="--w:10"></i></div>
         <div class="acc">
           <details name="area" open><summary><span class="pct">20 %</span><span class="ttl"><b>Design &amp; Nutzerführung</b><span>Versteht man in fünf Sekunden, was Sie anbieten?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <ul><li>Die ganze Startseite, Abschnitt für Abschnitt, am Handy und am Bildschirm</li><li>12 feste Kriterien, von Blickführung bis Formulare</li><li>Gemessen: Schriftgrößen, Farben, Kontraste, Abstände</li><li>Jede Auffälligkeit mit markiertem Bildausschnitt</li></ul></details>
+            <ul><li>Die ganze Startseite, Abschnitt für Abschnitt, am Handy und am Computer</li><li>12 feste Kriterien, von Blickführung bis Formulare</li><li>Gemessen: Schriftgrößen, Farben, Kontraste, Abstände</li><li>Jede Auffälligkeit mit markiertem Bildausschnitt</li></ul></details>
           <details name="area"><summary><span class="pct">15 %</span><span class="ttl"><b>Anfragen &amp; Abschluss</b><span>Finden Besucher den Weg zur Anfrage?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <ul><li>Haupt-Button im ersten Bildschirm am Handy</li><li>Telefonnummer antippbar, Formular kurz genug</li><li>Wie viele Klicks es bis zum Ziel braucht</li><li>Vertrauenssignale wie Bewertungen und Nachweise</li></ul></details>
           <details name="area"><summary><span class="pct">15 %</span><span class="ttl"><b>Google-Suche</b><span>Werden Sie für die richtigen Begriffe gefunden?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -186,13 +186,13 @@
           <details name="area"><summary><span class="pct">10 %</span><span class="ttl"><b>KI-Sichtbarkeit</b><span>Nennt ChatGPT Ihren Betrieb?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <ul><li>Fragen an ChatGPT, Gemini und Claude, so wie Kunden sie stellen</li><li>Welche Quellen die Assistenten nennen</li><li>Ob KI-Dienste Ihre Seite überhaupt lesen dürfen</li></ul></details>
           <details name="area"><summary><span class="pct">10 %</span><span class="ttl"><b>Ladezeit</b><span>Wie schnell ist die Seite am Handy?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <ul><li>Google PageSpeed, mobil und am Bildschirm</li><li>Echte Nutzerdaten aus Chrome, wenn vorhanden</li><li>Sprünge beim Laden und Last durch fremde Skripte</li></ul></details>
+            <ul><li>Google PageSpeed, mobil und am Computer</li><li>Echte Nutzerdaten aus Chrome, wenn vorhanden</li><li>Sprünge beim Laden und Last durch fremde Skripte</li></ul></details>
           <details name="area"><summary><span class="pct">10 %</span><span class="ttl"><b>Sicherheit &amp; Technik</b><span>Ist die Basis sauber?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-            <ul><li>Verschlüsselung, Zertifikat und Weiterleitungen</li><li>Sicherheits-Einstellungen des Servers</li><li>Veraltete Bausteine mit bekannten Schwächen</li></ul><p>Geprüft wird nur, was von außen sichtbar ist. Kein Eindringen, kein Ausprobieren.</p></details>
+            <ul><li>Verschlüsselung, Zertifikat und Weiterleitungen</li><li>Sicherheitseinstellungen des Servers</li><li>Veraltete Bausteine mit bekannten Schwächen</li></ul><p>Geprüft wird nur, was von außen sichtbar ist. Kein Eindringen, kein Ausprobieren.</p></details>
           <details name="area"><summary><span class="pct">10 %</span><span class="ttl"><b>Datenschutz-Technik &amp; Barrierefreiheit</b><span>Stimmt die Technik hinter dem Cookie-Banner?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
             <ul><li>Was lädt, bevor jemand zugestimmt hat</li><li>Impressum und Datenschutzerklärung vorhanden und erreichbar</li><li>Automatischer Test auf Barrieren, zum Beispiel Kontraste und Beschriftungen</li></ul><p>Technische Hinweise, keine Rechtsberatung.</p></details>
         </div>
-        <p class="sources">Messwerte und Daten aus Google PageSpeed Insights, Chrome UX Report, Google Suche, Google Maps, axe-core, MDN HTTP Observatory, ChatGPT, Gemini und Claude.</p>
+        <p class="sources">Messwerte und Daten aus Google PageSpeed Insights, Chrome UX Report, Google-Suche, Google Maps, axe-core, MDN HTTP Observatory, ChatGPT, Gemini und Claude.</p>
       </div>
       <p class="hand note">Die Gewichte passen sich der Branche an: Beim Handwerk zählt die lokale Präsenz mehr, beim Online-Shop die Ladezeit.</p>
     </div>
@@ -207,14 +207,14 @@
       <div class="sheets" role="region" aria-label="Drei Beispielseiten aus dem Bericht" tabindex="0">
         <article>
           <h3>Wo Sie stehen</h3>
-          <p>Ein Gesamtwert, acht Einzelnoten und der Vergleich mit drei Mitbewerbern. Stärken stehen zuerst.</p>
-          <div class="sheet" role="img" aria-label="Beispielseite: Gesamtwert 57 von 100, Schulnote 4. Mitbewerber mit 71, 64 und 49 Punkten. Einzelwerte: Design 41, Anfragen 38, Google-Suche 58, Lokale Präsenz 90, KI-Sichtbarkeit 83, Ladezeit 49, Sicherheit 64, Datenschutz 58.">
+          <p>Ein Gesamtwert, acht Einzelwerte und der Vergleich mit drei Mitbewerbern. Stärken stehen zuerst.</p>
+          <div class="sheet" role="img" aria-label="Beispielseite: Gesamtwert 57 von 100, Schulnote 4. Mitbewerber mit 71, 64 und 49 Punkten. Einzelwerte: Lokal 90, KI 83, Sicherheit 64, Google 58, Datenschutz 58, Ladezeit 49, Design 41, Anfragen 38.">
             <div class="sheet__top"><span>musterbetrieb.de</span><span>Beispiel</span></div>
             <p class="score"><b>57</b><span>von 100 Punkten<br>Schulnote 4</span></p>
             <div class="scale"><i></i><i></i><i></i><i></i><u></u></div>
             <div class="scale__n"><span>0</span><span>50</span><span>75</span><span>90</span></div>
             <ul class="vs"><li style="--v:57"><span>Ihre Website</span><i></i><b>57</b></li><li style="--v:71"><span>Mitbewerber 1</span><i></i><b>71</b></li><li style="--v:64"><span>Mitbewerber 2</span><i></i><b>64</b></li><li style="--v:49"><span>Mitbewerber 3</span><i></i><b>49</b></li></ul>
-            <ul class="notes"><li><span>Design</span><b>41</b></li><li><span>Anfragen</span><b>38</b></li><li><span>Google</span><b>58</b></li><li><span>Lokal</span><b>90</b></li><li><span>KI</span><b>83</b></li><li><span>Ladezeit</span><b>49</b></li><li><span>Sicherheit</span><b>64</b></li><li><span>Datenschutz</span><b>58</b></li></ul>
+            <ul class="notes"><li><span>Lokal</span><b>90</b></li><li><span>KI</span><b>83</b></li><li><span>Sicherheit</span><b>64</b></li><li><span>Google</span><b>58</b></li><li><span>Datenschutz</span><b>58</b></li><li><span>Ladezeit</span><b>49</b></li><li><span>Design</span><b>41</b></li><li><span>Anfragen</span><b>38</b></li></ul>
           </div>
         </article>
         <article>
@@ -228,7 +228,7 @@
         </article>
         <article>
           <h3>Was sich zuerst lohnt</h3>
-          <p>10 bis 20 Maßnahmen, sortiert nach Wirkung und Aufwand. Die schnellen Gewinne stehen oben.</p>
+          <p>10 bis 20 Maßnahmen, sortiert nach Wirkung und Aufwand. Was schnell wirkt, steht oben.</p>
           <div class="sheet" role="group" aria-label="Beispielseite: Maßnahmenplan">
             <div class="sheet__top"><span>Maßnahmenplan</span><span>Beispiel</span></div>
             <table>
@@ -314,10 +314,10 @@
           <input id="email-2" name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="send" placeholder="name@ihr-betrieb.de" required aria-describedby="email-2-err">
           <p class="err" id="email-2-err" role="alert"></p>
         </div>
-        <div class="hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off" aria-label="Bitte leer lassen"></div>
+        <div class="hp" aria-hidden="true"><input name="nicht_ausfuellen" type="text" tabindex="-1" autocomplete="off" aria-label="Bitte leer lassen"></div>
         <div class="go"><button class="btn" type="submit">Kostenlosen Check anfordern</button></div>
         <p class="fine">Ohne Zugangsdaten. Ohne Verpflichtung. Ihre Angaben werden nur für den Bericht verwendet. Mehr in der <a href="https://olexlebid.de/datenschutz/">Datenschutzerklärung</a>.</p>
-        <div class="status" role="status" tabindex="-1" hidden></div>
+        <div class="status" role="status" tabindex="-1"></div>
       </form>
     </div>
   </section>
