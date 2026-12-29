@@ -15,30 +15,62 @@
 
   const count = () => {
     const n = tried.size;
-    $('[data-zahl]').textContent = n
-      ? `Sie haben hier ${n === 6 ? 'alle sechs Fehler' : `${n} von 6 Fehlern`} ausprobiert. Welche davon auf Ihrer Seite stecken, wissen Sie in 24\u00a0Stunden.`
-      : 'Tragen Sie die Adresse ein. In 24\u00a0Stunden wissen Sie es.';
+    $('[data-zahl]').textContent = n ? `${['Einen', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Alle sechs'][n - 1]} Fehler haben Sie hier ausprobiert. ` : '';
     $$('.tried i').forEach((dot, i) => {
       dot.style.setProperty('--n', i);
       dot.classList.toggle('on', i < n);
     });
   };
 
+  // Gesichter der Sektion laden, sobald sie an der Reihe ist
+  const looks = {
+    titel: ['skeptisch', 'schreck', 'froh'],
+    blass: ['kneift', 'traurig', 'skeptisch', 'staunt'],
+    cookie: ['ratlos', 'schreck', 'genervt', 'jubel'],
+    lang: ['gelangweilt', 'genervt', 'zwinkert'],
+    suche: ['traurig', 'freut'],
+    sprung: ['psst', 'kopf', 'erleichtert'],
+  };
+
   $$('[data-fehler]').forEach((section) => {
     const why = $('.why', section);
+    const guide = $('.guide', section);
+    const face = $('.face img', guide);
+    const punch = $('b', why);
     const text = $('span', why);
-    const name = text.textContent;
+    const rest = [guide.dataset.face, '', text.textContent];
     const self = {
       section,
       on: false,
-      say(message, told = false) {
-        text.textContent = message || name;
-        why.classList.toggle('is-told', told);
+      // Alex sagt etwas: Gesicht, Ausruf, Erklärung
+      say([look, shout, more], mood) {
+        // Nur Neues schreiben, sonst liest der Screenreader jedes Bild vor
+        if (punch.textContent !== shout) punch.textContent = shout;
+        if (text.textContent !== more) text.textContent = more;
+        if (mood) section.dataset.mood = mood;
+        if (guide.dataset.face === look) return;
+        guide.dataset.face = look;
+        face.src = `assets/img/alex/${look}.webp`;
+        face.parentElement.getAnimations?.({ subtree: true }).forEach((a) => a.cancel());
+        if (calm.matches) return;
+        if (self.on) face.animate([{ transform: 'scale(.9) rotate(-5deg)' }, { transform: 'scale(1.06) rotate(4deg)' }, { transform: 'none' }], { duration: 300, easing: 'steps(4)' });
+        else face.animate([{ transform: 'translateY(9%) scale(1.04, .94)' }, { transform: 'translateY(-5%) scale(.98, 1.03)', offset: .45 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3, .9, .4, 1)' });
       },
-      set(on, message) {
+      rest: () => self.say(rest, 'rest'),
+      // Alex kommt erst, wenn der Bildschirm steht, und geht mit ihm
+      come() {
+        clearTimeout(self.timer);
+        section.classList.add('is-here');
+      },
+      leave() {
+        clearTimeout(self.timer);
+        section.classList.remove('is-here');
+      },
+      set(on, line) {
         self.on = on;
+        self.come();
         section.classList.toggle('is-broken', on);
-        self.say(message ?? (on ? self.text : ''), !on && Boolean(message));
+        self.say(line ?? (on ? self.bad : self.good), on ? 'bad' : 'good');
         if (on) {
           tried.add(section.dataset.fehler);
           count();
@@ -52,15 +84,34 @@
 
     // Wer weiterliest, lässt keinen Fehler zurück
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && self.on) self.stop();
-    }).observe(section);
+      if (entry.isIntersecting) return;
+      if (self.on) self.stop();
+      self.rest();
+      self.leave();
+    }, { rootMargin: '-8px 0px' }).observe(section);
+
+    let seen = false;
+    const wait = () => {
+      clearTimeout(self.timer);
+      if (!seen || section.classList.contains('is-here')) return;
+      if (calm.matches) return self.come();
+      self.timer = setTimeout(self.come, 300);
+    };
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      wait();
+      if (seen) (looks[section.dataset.fehler] || []).forEach((look) => { new Image().src = `assets/img/alex/${look}.webp`; });
+    }, { threshold: 0.8 }).observe(guide);
+    // Jede Bewegung stellt die Uhr zurück
+    addEventListener('scroll', () => { if (seen) wait(); }, { passive: true });
   });
 
   const { titel, blass, cookie, lang, suche, sprung } = fehler;
 
   /* 1 Leere Überschrift */
-  titel.text = 'Nett. Und was gibt es hier?';
-  $('[data-mehr]').addEventListener('click', () => titel.say('Mehr worüber?'));
+  titel.bad = ['skeptisch', 'Nett. Und was gibt es hier?', 'Die Überschrift begrüßt nur. Das Angebot fehlt.'];
+  titel.good = ['froh', 'Besser.', 'Ein Satz, und man weiß, worum es geht.'];
+  $('[data-mehr]').addEventListener('click', () => titel.say(['schreck', 'Mehr worüber?', 'Auch der Button verrät es nicht.']));
 
   /* 2 Blasser Text: Der Regler läuft in Kontrastwerten, 1,2 bis 18 zu 1.
      In Ruhe steht er auf dem Wert aus dem HTML: 70 entspricht 8 zu 1 */
@@ -69,17 +120,19 @@
     const out = $('output', blass.section);
     const ratio = (v) => 1.2 * 15 ** (v / 100);
     const grey = (r) => {
-      const l = 1.05 / r - 0.05;
+      // Leuchtdichte des Grunds #fefcf6 plus 0,05
+      const l = 1.0235 / r - 0.05;
       const c = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055;
       return Math.round(c * 255);
     };
-    const verdict = (r) => (r < 2 ? 'Kaum zu sehen. Ziehen Sie den Regler nach rechts.'
-      : r < 3 ? 'Mit guten Augen. Und ohne Sonne auf dem Display.'
-        : r < 4.5 ? 'Fast. Normaler Text braucht 4,5 : 1.' : '');
+    const verdict = (r) => (r < 2 ? ['kneift', 'Steht da was?', 'Hellgrau auf Creme. Ziehen Sie den Regler nach rechts.']
+      : r < 3 ? ['traurig', 'Mit guten Augen.', 'Und ohne Sonne auf dem Display.']
+        : ['skeptisch', 'Fast.', 'Normaler Text braucht 4,5 : 1.']);
+    blass.good = ['staunt', 'Jetzt kann ich lesen.', 'Und Ihre Kunden auch.'];
     const paint = () => {
       const r = ratio(+dial.value);
       const c = grey(r);
-      blass.section.style.setProperty('--demo', dial.value === '100' ? 'var(--ink)' : `rgb(${c} ${c} ${c})`);
+      blass.section.style.setProperty('--demo', `rgb(${c} ${c} ${c})`);
       const wert = r < 9.95 ? komma(r).replace(',0', '') : Math.round(r);
       out.textContent = `${wert}\u00a0:\u00a01`;
       dial.setAttribute('aria-valuetext', `${wert} zu 1`);
@@ -115,7 +168,7 @@
       const r = paint();
       const bad = r < 4.5;
       if (bad) blass.set(true, verdict(r));
-      else if (blass.on) blass.set(false, 'Ab hier gut lesbar.');
+      else if (blass.on) blass.set(false, ['staunt', 'Ab hier gut lesbar.', 'Mehr als 4,5 : 1.']);
     });
     $('.dial').hidden = false;
     paint();
@@ -129,14 +182,14 @@
     const ja = $('[data-ja]');
     const nein = $('[data-nein]');
     let n = 0;
-    cookie.text = 'Der Button liegt jetzt unter dem Banner.';
+    cookie.bad = ['ratlos', 'Wo ist der Button?', 'Unter dem Banner. Erst wegklicken, dann anfragen.'];
     cookie.start = () => {
       n = 0;
       partner.textContent = intro;
       nein.textContent = 'Einzeln widersprechen';
-      const top = $('.plan .btn').getBoundingClientRect().top;
-      const h = Math.min(innerHeight * 0.62, Math.max(innerHeight * 0.42, innerHeight - top + 24));
-      banner.style.setProperty('--h', `${Math.round(h)}px`);
+      // Das Banner reicht bis unter Alex: Er und der Schalter bleiben sichtbar, der Button nicht
+      const foot = $('.guide', cookie.section).getBoundingClientRect().bottom + 14;
+      banner.style.setProperty('--h', `${Math.round(Math.min(innerHeight * 0.62, innerHeight - foot))}px`);
       banner.hidden = false;
       cookie.set(true);
     };
@@ -146,12 +199,13 @@
       cookie.set(false, message);
       if (inside) $('.sw', cookie.section).focus();
     };
-    cookie.stop = () => close('Besser: ein Satz, zwei gleich große Buttons.');
-    ja.addEventListener('click', () => close('Zugestimmt, nur damit der Button wieder da ist.'));
+    cookie.stop = () => close(['jubel', 'Da ist er wieder.', 'Besser: ein Satz, zwei gleich große Buttons.']);
+    ja.addEventListener('click', () => close(['genervt', 'Zugestimmt.', 'Aber nur, damit der Button wieder da ist.']));
     nein.addEventListener('click', () => {
       n++;
       partner.textContent = `Partner ${n} von 842. Möchten Sie wirklich widersprechen?`;
       nein.textContent = 'Ja, wirklich';
+      cookie.say(['schreck', `Noch ${842 - n}.`, 'So lange widerspricht niemand.']);
     });
   }
 
@@ -167,7 +221,7 @@
     // Gemessen, nicht behauptet: wann diese Seite beim Besucher sichtbar war
     const own = () => {
       const paint = performance.getEntriesByName('first-contentful-paint')[0];
-      return paint ? ` Diese Seite war nach ${seconds(Math.max(0.1, paint.startTime / 1000))} da.` : '';
+      return paint ? `Diese Seite war nach ${seconds(Math.max(0.1, paint.startTime / 1000))} da.` : '';
     };
     const finish = (message) => {
       run++;
@@ -184,12 +238,13 @@
       lang.t = 0;
       wait.hidden = false;
       section.classList.add('is-loading');
-      lang.set(true, 'So fühlen sich acht Sekunden an.');
+      lang.set(true, ['gelangweilt', 'Das dauert.', 'Acht Sekunden lang. Würden Sie warten?']);
       const tick = (now) => {
         if (mine !== run) return;
         const t = lang.t = Math.max(0, (now - t0) / 1000);
-        if (t >= TOTAL) return finish(`Sie haben acht Sekunden gewartet.${own()}`);
+        if (t >= TOTAL) return finish(['zwinkert', 'Acht Sekunden gewartet.', own()]);
         clock.textContent = komma(t);
+        if (t > 4) lang.say(['genervt', 'Immer noch nicht.', 'Acht Sekunden lang. Würden Sie warten?']);
         // Das Bild kommt streifenweise, der Text erst in der falschen Schrift
         const p = Math.floor(Math.min(1, Math.max(0, (t - 1.5) / 5.5)) * 14) / 14;
         pic.style.setProperty('--rest', `${100 - p * 100}%`);
@@ -198,12 +253,13 @@
       };
       requestAnimationFrame(tick);
     };
-    lang.stop = () => finish();
-    $('[data-weg]').addEventListener('click', () => finish(`Sie sind nach ${seconds(lang.t)} gegangen.${own()}`));
+    lang.stop = () => finish(['zwinkert', 'Da bin ich.', own()]);
+    $('[data-weg]').addEventListener('click', () => finish(['zwinkert', `Nach ${seconds(lang.t)} weg.`, own()]));
   }
 
   /* 5 Nicht zu finden: Antworten erscheinen Wort für Wort */
-  suche.text = 'Sie haben heute Notdienst. Nur weiß es niemand.';
+  suche.bad = ['traurig', 'Sie haben Notdienst.', 'Nur weiß es niemand. Den Auftrag bekommen andere.'];
+  suche.good = ['freut', 'Gefunden.', 'Leistung, Ort und Zeiten stehen klar auf der Seite.'];
   $$('.chat__a p').forEach((p) => {
     let n = 0;
     const walk = (node) => [...node.childNodes].forEach((child) => {
@@ -224,8 +280,8 @@
   {
     const ad = $('.ad');
     const ask = $('[data-frage]');
-    const missed = 'Daneben. Ein Banner kam zu spät und hat den Button verschoben.';
-    sprung.text = 'Klicken Sie auf „Andere Frage stellen“.';
+    const missed = ['kopf', 'Daneben.', 'Ein Banner kam zu spät und hat den Button verschoben.'];
+    sprung.bad = ['psst', 'Psst.', 'Klicken Sie mal auf „Andere Frage stellen“.'];
     const jump = () => { ad.hidden = false; };
     ask.addEventListener('pointerenter', (event) => {
       if (sprung.on && event.pointerType === 'mouse') jump();
@@ -241,8 +297,51 @@
     });
     sprung.stop = () => {
       ad.hidden = true;
-      sprung.set(false, 'Besser: Platz für das Banner von Anfang an freihalten.');
+      sprung.set(false, ['erleichtert', 'Nichts springt mehr.', 'Besser: den Platz für Banner gleich freihalten.']);
     };
+  }
+
+  /* ---------- Bildschirm für Bildschirm ---------- */
+
+  // Finger und Tasten rasten per CSS ein. Eine Raste am Mausrad ist dafür zu kurz, darum zählt hier jede Bewegung als ein Bildschirm
+  {
+    const parts = $$('.top, main > section, .plan__text, .paper, .foot');
+    const stops = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      return parts.flatMap((el) => {
+        const align = getComputedStyle(el).scrollSnapAlign;
+        if (align === 'none') return [];
+        const box = el.getBoundingClientRect();
+        return Math.min(max, Math.round(scrollY + (align === 'end' ? box.bottom - innerHeight : box.top)));
+      }).sort((a, b) => a - b);
+    };
+    let busy = 0;
+    let last = 0;
+    let power = 0;
+    let sum = 0;
+    addEventListener('wheel', (event) => {
+      if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (getComputedStyle(document.documentElement).scrollSnapType === 'none') return;
+      const now = performance.now();
+      const step = event.deltaY * (event.deltaMode ? 40 : 1);
+      const size = Math.abs(step);
+      // Neuer Schwung: nach einer Pause oder wenn die Bewegung wieder deutlich stärker wird
+      const fresh = now - last > 160 || size > power * 1.6 + 8;
+      if (now - last > 160 || Math.sign(step) !== Math.sign(sum)) sum = 0;
+      last = now;
+      power = size;
+      const y = Math.round(scrollY);
+      const all = stops();
+      const next = step > 0 ? all.find((s) => s > y + 4) : all.findLast((s) => s < y - 4);
+      // Höher als der Bildschirm: erst normal zu Ende lesen
+      if (next !== undefined && now > busy && Math.abs(next - y) > innerHeight + 8) return;
+      event.preventDefault();
+      sum += step;
+      if (now < busy || !fresh && busy && now - busy < 700 || Math.abs(sum) < 12 || next === undefined) return;
+      busy = now + 750;
+      sum = 0;
+      scrollTo({ top: next, behavior: calm.matches ? 'auto' : 'smooth' });
+    }, { passive: false });
   }
 
   /* ---------- Bericht und Weg zum Formular ---------- */
@@ -256,6 +355,11 @@
       io.disconnect();
     }, { threshold: 0.35 }).observe(sheet);
   }
+
+  $('.down').addEventListener('click', (event) => {
+    event.preventDefault();
+    $('#fragen').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+  });
 
   $$('a[href="#check"]').forEach((link) => link.addEventListener('click', (event) => {
     event.preventDefault();
