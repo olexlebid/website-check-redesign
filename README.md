@@ -4,23 +4,28 @@ Neugestaltung der Seite [Website-Check](https://olexlebid.github.io/olexlebid-st
 
 **Live:** https://olexlebid.github.io/website-check-redesign/
 
-Idee: eine Wärmebildkamera für Websites. Hausbesitzer kennen das Bild: Wo es glüht, geht Wärme verloren. Hier glühen die Stellen, an denen eine Website Kunden verliert. Als Beispiel dient die eigene Startseite von olexlebid.de mit den Befunden aus dem echten Bericht.
+Idee: Die Seite führt sechs typische Website-Fehler an sich selbst vor. Ein Schalter baut den Fehler ein, derselbe Schalter repariert ihn. Kaputtes ruckelt, Repariertes gleitet.
+
+| Abschnitt | Fehler |
+|---|---|
+| Überschrift | „Herzlich willkommen“ statt Angebot |
+| Fragen | blasser Text, Regler für den Kontrast |
+| Plan | Cookie-Banner über dem Button |
+| Alex | langsames Laden mit Stoppuhr |
+| Suche | nicht zu finden, bei Google und im KI-Assistenten |
+| Kurz gefragt | springende Seite |
+
+Ohne Klick ist die Seite fehlerfrei. Ein Fehler geht von selbst aus, sobald sein Abschnitt aus dem Bild ist oder jemand zum Formular springt.
 
 ## Aufbau
 
 - `index.html`: Inhalt, Meta-Daten, strukturierte Daten
 - `assets/style.css`: Farben, Schrift und Abstände als Variablen am Anfang der Datei
-- `assets/main.js`: Wärmebild (WebGL), Vorher/Repariert, Balken, Formular
-- `assets/img/website-*.webp`: Aufnahmen der Startseite, ohne Cookie-Banner
-- `assets/img/befund-*.webp`: erster Bildschirm am Handy. `befund-nachher` ist eine Montage nach der Empfehlung im Bericht, nicht der heutige Stand der Website
+- `assets/main.js`: die sechs Fehler, Weg zum Formular, Formular
 - `assets/fonts/`: Rethink Sans unter SIL Open Font License
 
-Kein Build, keine Abhängigkeiten, keine fremden Server, keine Cookies.
-Ohne WebGL oder JavaScript bleiben die normalen Aufnahmen stehen. Bei `prefers-reduced-motion` erscheint das Wärmebild ohne Bewegung.
-
-## Heiße Stellen ändern
-
-Die Koordinaten stehen in `assets/main.js` je Bild als `[x, y, Breite, Höhe, Stärke]`, gemessen in Pixeln der Aufnahme. Ein neues Bild braucht nur eine neue Aufnahme und neue Koordinaten.
+Kein Build, keine Abhängigkeiten, keine fremden Server, keine Cookies. Das Cookie-Banner ist nachgestellt und speichert nichts.
+Die Beispielseite aus dem Bericht und die Suchergebnisse sind erfunden und so beschriftet.
 
 ## Lokal ansehen
 
@@ -30,8 +35,9 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## Formular
 
+Es steht nur einmal auf der Seite, ganz unten. Die Buttons weiter oben führen dorthin.
 GitHub Pages hat keinen Server. Deshalb öffnet das Formular hier das E-Mail-Programm mit der fertigen Anfrage.
-Für den Einsatz auf olexlebid.de genügt `data-endpoint="/api/check"` an beiden Formularen. Dann sendet die Seite JSON mit `url`, `email` und `lang` an diese Adresse.
+Für den Einsatz auf olexlebid.de genügt `data-endpoint="/api/check"` am Formular. Dann sendet die Seite JSON mit `url`, `email` und `lang` an diese Adresse.
 
 ## Vor dem Umzug auf olexlebid.de
 
