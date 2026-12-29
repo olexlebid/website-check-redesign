@@ -62,7 +62,8 @@
   titel.text = 'Nett. Und was gibt es hier?';
   $('[data-mehr]').addEventListener('click', () => titel.say('Mehr worüber?'));
 
-  /* 2 Blasser Text: Der Regler läuft in Kontrastwerten, 1,2 bis 18 zu 1 */
+  /* 2 Blasser Text: Der Regler läuft in Kontrastwerten, 1,2 bis 18 zu 1.
+     In Ruhe steht er auf dem Wert aus dem HTML: 70 entspricht 8 zu 1 */
   {
     const dial = $('#dial');
     const out = $('output', blass.section);
@@ -79,8 +80,9 @@
       const r = ratio(+dial.value);
       const c = grey(r);
       blass.section.style.setProperty('--demo', dial.value === '100' ? 'var(--ink)' : `rgb(${c} ${c} ${c})`);
-      out.textContent = `${r < 9.95 ? komma(r) : Math.round(r)}\u00a0:\u00a01`;
-      dial.setAttribute('aria-valuetext', `${komma(r)} zu 1`);
+      const wert = r < 9.95 ? komma(r).replace(',0', '') : Math.round(r);
+      out.textContent = `${wert}\u00a0:\u00a01`;
+      dial.setAttribute('aria-valuetext', `${wert} zu 1`);
       return r;
     };
     let run = 0;
@@ -106,7 +108,7 @@
     };
     blass.stop = () => {
       blass.set(false);
-      slide(100, 1100, false);
+      slide(+dial.defaultValue, 1100, false);
     };
     dial.addEventListener('input', () => {
       run++;

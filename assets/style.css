@@ -14,7 +14,8 @@
   --line: #d6d6dc;
   --mute: #5c5c66;
   --err: #ff5630;
-  --demo: var(--ink);
+  --demo: rgb(81 81 81);
+  --vh: 1vh;
   --gap: clamp(4.5rem, 8.4vw, 8rem);
   --side: clamp(1rem, 4.2vw, 3.75rem);
   --out: cubic-bezier(.16, 1, .3, 1);
@@ -23,6 +24,7 @@
   --old: "Times New Roman", Times, serif;
   --office: Arial, Helvetica, sans-serif;
 }
+@supports (height: 1svh) { :root { --vh: 1svh; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -110,8 +112,8 @@ p { text-wrap: pretty; }
 .top [aria-current] { font-weight: 700; }
 
 /* 1 Überschrift */
-.hero { padding-block: clamp(1rem, 3.5vw, 3.5rem) var(--gap); }
-.hero__title { --size: clamp(3.375rem, min(11.2vw, 17vh), 12rem); position: relative; font-size: var(--size); line-height: .98; }
+.hero { padding-block: clamp(1rem, min(3.5vw, var(--vh) * 4), 3.5rem) var(--gap); }
+.hero__title { --size: clamp(3.375rem, min(11.2vw, var(--vh) * 16.5), 12rem); position: relative; font-size: var(--size); line-height: .98; }
 h1 { display: inline; font-size: 1em; line-height: inherit; letter-spacing: -.05em; }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .06em .2em 0; margin: 0 -.06em -.2em 0; }
 .w > span { display: inline-block; transition: transform .8s var(--out) calc(var(--i) * 45ms + .1s); }
@@ -128,8 +130,8 @@ h1 { display: inline; font-size: 1em; line-height: inherit; letter-spacing: -.05
 }
 .is-broken .hero__alt { animation: pop .3s steps(3) .3s both; }
 @keyframes pop { from { opacity: 0; transform: translateY(.18em); } }
-.hero__row { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2rem 4rem; margin-top: clamp(2rem, 4vw, 3.75rem); }
-.hero__row > div { display: grid; gap: 1.75rem; justify-items: start; }
+.hero__row { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2rem 4rem; margin-top: clamp(1rem, var(--vh) * 3.4, 2.75rem); }
+.hero__row > div { display: grid; gap: clamp(1rem, var(--vh) * 2.6, 1.5rem); justify-items: start; }
 .hero .lead { max-width: 37rem; }
 .hero .swap p.alt { font: 400 1rem/1.4 var(--office); color: #6d7480; max-width: 30rem; }
 .hero .is-broken .lead, .hero.is-broken .lead, .hero.is-broken a.btn { visibility: hidden; }
@@ -163,14 +165,16 @@ h1 { display: inline; font-size: 1em; line-height: inherit; letter-spacing: -.05
 .plan .lead { max-width: 33rem; margin-bottom: 1.75rem; }
 .paper { justify-self: center; width: min(29rem, 100%); }
 .paper figcaption { margin-top: 1.75rem; text-align: center; }
-.sheet { position: relative; padding: clamp(1.25rem, 3vw, 2rem); background: var(--paper); rotate: -1.6deg; box-shadow: 0 1.5rem 3rem -1rem #10101226; transition: rotate .8s var(--spring); }
-.sheet::before, .sheet::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); box-shadow: 0 .5rem 1.5rem -.5rem #1010122e; transition: rotate .8s var(--spring), translate .8s var(--spring); }
-.paper { isolation: isolate; }
-.sheet::before { rotate: 2.6deg; }
-.sheet::after { rotate: 5deg; }
-.paper:hover .sheet { rotate: 0deg; }
-.paper:hover .sheet::before { rotate: 4deg; translate: 3% 0; }
-.paper:hover .sheet::after { rotate: 8deg; translate: 6% 1%; }
+/* Das oberste Blatt liegt still. Nur die beiden dahinter fächern auf */
+.stack { position: relative; isolation: isolate; }
+.stack::before, .stack::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--paper); box-shadow: 0 .5rem 1.5rem -.5rem #1010122e; transition: rotate .6s var(--out); }
+.stack::before { rotate: 3.4deg; }
+.stack::after { rotate: 1.7deg; }
+@media (hover: hover) {
+  .stack:hover::before { rotate: 5deg; }
+  .stack:hover::after { rotate: 2.5deg; }
+}
+.sheet { padding: clamp(1.25rem, 3vw, 2rem); background: var(--paper); box-shadow: 0 1.5rem 3rem -1rem #10101226; }
 .sheet { font-size: 1rem; line-height: 1.35; }
 .sheet__top { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 2px solid var(--ink); }
 .sheet__top span, .sheet li span { color: var(--mute); }
@@ -322,12 +326,13 @@ h1 { display: inline; font-size: 1em; line-height: inherit; letter-spacing: -.05
   .top { min-height: 4rem; }
   .top .links, br.wide { display: none; }
   .lead { font-size: 1.1875rem; }
-  .hero__title { --size: clamp(3rem, 16.4vw, 6rem); }
+  .hero__title { --size: clamp(3rem, min(16.4vw, var(--vh) * 8.8), 6rem); }
   .sw--big { --k: 3rem; --p: .375rem; font-size: 1.25rem; margin: .75rem 0 0; }
   .hero__title .sw--big { display: grid; width: max-content; }
   .btn { width: 100%; }
   .hero { padding-top: .5rem; }
-  .hero__row > div { justify-items: stretch; gap: 1.25rem; }
+  .hero__row { margin-top: .75rem; gap: .75rem; }
+  .hero__row > div { justify-items: stretch; gap: 1rem; }
   .plan .why { min-height: 2.9em; }
   .swap { justify-items: stretch; }
   .hero button.alt { justify-self: start; }
