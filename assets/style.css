@@ -55,6 +55,7 @@ h2 + .lead { margin-top: 1.25rem; }
 .fine { font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
 .hand { font-family: var(--hand); font-size: 1.0625rem; line-height: 1.85; font-weight: 400; letter-spacing: 0; color: var(--pen); }
 .nw { white-space: nowrap; }
+noscript { grid-column: 1 / -1; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: var(--pad); top: -5rem; z-index: 20; padding: .75rem 1.1rem; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 8px; }
 .skip:focus { top: 0; }
